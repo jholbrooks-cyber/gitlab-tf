@@ -1,0 +1,17 @@
+# Terraform
+.terraform/
+terraform.tfstate
+terraform.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+
+# SSL keys / secrets (keep these out of git)
+gitlab-ssl/*
+!gitlab-ssl/*.crt
+# (the .key stays ignored)
+
+# Local editor / OS files
+.DS_Store
+*.swp

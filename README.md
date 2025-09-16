@@ -11,7 +11,7 @@ Provision **GitLab Community Edition** on **Docker** using **Terraform**—with
 
 ## Quick start
 ```bash
-# 1) Generate a localhost cert
+# 1) Generate a localhost cert, the path for certs below is for illustrative purposes. 
 mkdir -p ./gitlab-ssl
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
   -keyout ./gitlab-ssl/localhost.key \
@@ -27,3 +27,12 @@ mkdir -p ./gitlab-etc
 # 3) Init & apply
 terraform init
 terraform apply -auto-approve
+
+# 4) Get the password for Gitlab:
+docker exec -it gitlab grep 'Password:' /etc/gitlab/initial_root_password
+# user: root
+
+# 5) Remove the browser warning (Optional, but recommended)
+I used this in my Kali box and here is what I used:
+sudo cp ./gitlab-ssl/localhost.crt /usr/local/share/ca-certificates/localhost.crt
+sudo update-ca-certificates

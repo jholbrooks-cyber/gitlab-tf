@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars and tweak if needed
+
+external_url     = "https://localhost:8443"
+https_host_port  = 8443
+ssh_host_port    = 2222
+
+gitlab_image     = "gitlab/gitlab-ce:latest"
+
+ssl_dir          = "./gitlab-ssl"
+ssl_cert_filename= "localhost.crt"
+ssl_key_filename = "localhost.key"
+
+etc_dir          = "./gitlab-etc"
+
+memory_limit_mb  = 4096
+cpu_shares       = 1024
+shm_size_mb      = 256
